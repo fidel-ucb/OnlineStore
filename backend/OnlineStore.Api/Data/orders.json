@@ -1,0 +1,234 @@
+[
+  {
+    "id": 1,
+    "customerEmail": "ana@example.com",
+    "daysAgo": 6,
+    "time": "09:30",
+    "items": [
+      {
+        "productId": 1,
+        "quantity": 1
+      },
+      {
+        "productId": 2,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "customerEmail": "luis@example.com",
+    "daysAgo": 6,
+    "time": "15:20",
+    "items": [
+      {
+        "productId": 3,
+        "quantity": 1
+      },
+      {
+        "productId": 9,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "customerEmail": "elena@example.com",
+    "daysAgo": 5,
+    "time": "10:10",
+    "items": [
+      {
+        "productId": 4,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "customerEmail": "diego@example.com",
+    "daysAgo": 5,
+    "time": "16:40",
+    "items": [
+      {
+        "productId": 10,
+        "quantity": 1
+      },
+      {
+        "productId": 2,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "customerEmail": "sofia@example.com",
+    "daysAgo": 4,
+    "time": "08:15",
+    "items": [
+      {
+        "productId": 6,
+        "quantity": 4
+      },
+      {
+        "productId": 5,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "customerEmail": "bruno@example.com",
+    "daysAgo": 4,
+    "time": "14:50",
+    "items": [
+      {
+        "productId": 7,
+        "quantity": 1
+      },
+      {
+        "productId": 8,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "customerEmail": "clara@example.com",
+    "daysAgo": 3,
+    "time": "09:05",
+    "items": [
+      {
+        "productId": 3,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "customerEmail": "mateo@example.com",
+    "daysAgo": 3,
+    "time": "12:25",
+    "items": [
+      {
+        "productId": 1,
+        "quantity": 2
+      },
+      {
+        "productId": 11,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "customerEmail": "lucia@example.com",
+    "daysAgo": 3,
+    "time": "18:10",
+    "items": [
+      {
+        "productId": 9,
+        "quantity": 3
+      },
+      {
+        "productId": 2,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "customerEmail": "pablo@example.com",
+    "daysAgo": 2,
+    "time": "10:35",
+    "items": [
+      {
+        "productId": 8,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "customerEmail": "sara@example.com",
+    "daysAgo": 2,
+    "time": "17:15",
+    "items": [
+      {
+        "productId": 5,
+        "quantity": 2
+      },
+      {
+        "productId": 4,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "customerEmail": "jose@example.com",
+    "daysAgo": 1,
+    "time": "08:55",
+    "items": [
+      {
+        "productId": 10,
+        "quantity": 1
+      },
+      {
+        "productId": 7,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "customerEmail": "carla@example.com",
+    "daysAgo": 1,
+    "time": "11:45",
+    "items": [
+      {
+        "productId": 6,
+        "quantity": 3
+      },
+      {
+        "productId": 1,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "customerEmail": "andres@example.com",
+    "daysAgo": 1,
+    "time": "19:20",
+    "items": [
+      {
+        "productId": 2,
+        "quantity": 3
+      },
+      {
+        "productId": 9,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "customerEmail": "laura@example.com",
+    "daysAgo": 0,
+    "time": "08:30",
+    "items": [
+      {
+        "productId": 3,
+        "quantity": 1
+      },
+      {
+        "productId": 4,
+        "quantity": 1
+      },
+      {
+        "productId": 6,
+        "quantity": 2
+      }
+    ]
+  }
+]

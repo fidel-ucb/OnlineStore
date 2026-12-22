@@ -1,0 +1,52 @@
+# C# y .NET
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Tt]est[Rr]esults/
+*.nupkg
+*.snupkg
+*.coverage
+*.coveragexml
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.pubxml.user
+
+# VS Code (conservar la configuración compartida)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# React y Node.js
+node_modules/
+build/
+dist/
+coverage/
+.next/
+.vite/
+.cache/
+.parcel-cache/
+.vite-temp/
+.eslintcache
+*.log
+
+# Variables de entorno locales
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+#archify
+.archify/

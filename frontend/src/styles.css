@@ -1,0 +1,136 @@
+* { box-sizing: border-box }
+:root {
+  font: 15px/1.5 system-ui, sans-serif;
+  color: #172742;
+  background: #f5f7fb;
+  --blue: #215dd9;
+  --muted: #60718b;
+  --line: #dfe5ef;
+}
+body, h1, h2, h3, p { margin: 0 }
+p { color: var(--muted); overflow-wrap: anywhere }
+h1 { font-size: 32px; letter-spacing: -1px; line-height: 1.25 }
+h2 { font-size: 20px; letter-spacing: -.5px }
+h3 { font-size: 18px; letter-spacing: -.3px }
+.wrap { width: min(1140px, 90%); margin-inline: auto }
+header { background: #11294f; color: white }
+.top, .brand, nav, button, .stat, .heading, .toolbar, .search, footer, .total, .picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top { min-height: 76px; gap: 7% }
+.brand { font-size: 23px; font-weight: 730; letter-spacing: -.75px }
+.brand span, .stat span { display: grid; place-items: center; border-radius: 10px; width: 39px; height: 39px; background: #306ff3 }
+nav { gap: 6px }
+button, input, select {
+  font: inherit;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #cdd6e4;
+  background: white;
+  color: inherit;
+  padding: 10px 13px;
+  min-width: 0;
+}
+button {
+  font-weight: 600;
+  color: #304566;
+  cursor: pointer;
+  justify-content: center;
+  white-space: nowrap;
+  padding-inline: 18px;
+  gap: 8px;
+}
+button:hover { background: #edf3ff }
+button:disabled { opacity: .58; cursor: default }
+:focus-visible { outline: 3px solid #7eacf8; outline-offset: 2px }
+nav button { background: transparent; color: #dbe6f7; border: none; font-size: 15px; font-weight: 500 }
+nav button:hover { background: #ffffff15 }
+nav button[aria-current], .primary { background: var(--blue); border-color: transparent; color: white }
+nav button[aria-current] { background: #2967df }
+.primary { box-shadow: 0 2px 4px #164fbe20; padding-block: 11px }
+.primary:hover { background: #174bb9 }
+.link { background: transparent; border: 0; color: var(--blue); padding: 7px 10px }
+.remove { color: #ad253c }
+main { padding-top: 40px }
+.heading, .toolbar { justify-content: space-between }
+.heading { margin-bottom: 28px }
+.heading p { margin-top: 6px }
+.card, dialog { background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 2px 5px #20396506; overflow: hidden }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 26px }
+.stat { padding: 21px 24px; gap: 17px; font-size: 14px; color: #52647e; font-weight: 500 }
+.stat strong { display: block; font-size: 28px; line-height: 1.25; margin-top: 3px; color: #152641 }
+.stat span { width: 50px; height: 50px; border-radius: 12px; background: #eaf1ff; color: #2465e7 }
+.stat .layers { color: #078878; background: #dff7f1 }
+.stat .alert { color: #cb7400; background: #fff3d9 }
+.toolbar, .pad, .total { padding: 22px 26px }
+.search div { position: relative }
+.search svg { position: absolute; left: 13px; top: 12px; color: #7889a4 }
+.search input { padding-left: 39px; width: 220px }
+input::placeholder { color: #74849b }
+.search button, .picker button { color: var(--blue); border-color: #b4cbf7 }
+.scroll { overflow: auto }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; font-variant-numeric: tabular-nums }
+th, td { padding: 14px 26px; border-block: 1px solid var(--line); overflow-wrap: anywhere }
+th { background: #f7f9fc; color: #53657e; font-size: 13px; font-weight: 600; white-space: nowrap }
+th:last-child, td:last-child:not([colspan]) { text-align: right }
+td { min-width: 100px }
+td .link { margin-right: -10px; margin-left: auto }
+td input { width: 85px }
+td[colspan] { background: #f9fbff }
+.stock { display: inline-block; padding: 3px 12px; border-radius: 16px; background: #ddf7ef; color: #056752; font-weight: 600 }
+.zero { background: #fff1dc; color: #984b03 }
+.empty { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 42px 20px 45px; font-size: 14px }
+.empty h3 { margin-top: 8px }
+.empty button { margin-top: 5px }
+footer { padding: 22px 0 36px; font-size: 13px; color: var(--muted) }
+svg { flex-shrink: 0 }
+dialog { width: min(440px, 95%); padding: 0; color: inherit; max-height: 94dvh; overflow: auto }
+dialog::backdrop { background: #0c214965 }
+dialog .toolbar { border-bottom: 1px solid var(--line); padding-block: 15px }
+.stack, label { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) }
+label { gap: 6px; font-weight: 600; font-size: 14px }
+input, select { font-weight: 400 }
+.picker { align-items: end; gap: 16px }
+.picker label:first-child { flex: 1; min-width: 0 }
+.picker input { width: 120px }
+.total { justify-content: end; flex-wrap: wrap; color: var(--muted) }
+.total strong { color: #152641; font-size: 20px; margin-right: 10px }
+.bar { background: #4884ef; border-radius: 4px; height: 5px; margin-top: 8px }
+[role=alert], [role=status] { padding: 14px 20px; overflow-wrap: anywhere }
+[role=alert] { color: #a52b37; background: #fff0f1 }
+.success { color: #09604b; background: #ddf7ef; margin-bottom: 18px; border-radius: 10px }
+@media (max-width: 930px) {
+  .top { flex-direction: column; gap: 15px; padding: 16px 0 }
+  .stat { padding: 16px; gap: 10px }
+  .stats { gap: 10px }
+  th, td { padding: 12px 16px }
+}
+@media (max-width: 700px) {
+  .wrap { width: 94% }
+  nav { width: 100%; justify-content: space-evenly; gap: 0 }
+  nav button { font-size: 12px; flex-direction: column; padding: 8px 5px; gap: 5px; flex: 1 }
+  main { padding-top: 24px }
+  h1 { font-size: 27px }
+  .heading, .picker, section .toolbar { flex-direction: column; align-items: stretch; gap: 16px }
+  .stat { flex-direction: column; text-align: center; font-size: 12px; padding: 12px 3px }
+  .stat div { display: flex; flex-direction: column; justify-content: space-between; flex: 1 }
+  .stat span { width: 38px; height: 38px }
+  .stat strong { font-size: 23px }
+  .stats { gap: 6px; margin-bottom: 18px }
+  .toolbar, .pad, .total { padding: 16px }
+  .search div { flex: 1; min-width: 0 }
+  .search input, .picker input { width: 100% }
+  th, td { padding: 10px; min-width: auto; white-space: nowrap }
+  .total button { width: 100% }
+  footer { align-items: start; padding-inline: 6px }
+}
+@media (max-width: 510px) {
+  .inventory thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  .inventory, .inventory tbody { display: block }
+  .inventory tr { display: grid; grid-template-columns: 1fr 1fr; padding: 10px 16px; border-top: 1px solid var(--line) }
+  .inventory td { border: 0; white-space: normal; padding: 5px 0 }
+  .inventory td::before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px }
+  .inventory td:last-child { grid-column: 1 / -1 }
+}

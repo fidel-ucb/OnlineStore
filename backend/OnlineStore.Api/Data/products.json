@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Teclado mecánico",
+    "price": 350,
+    "stock": 25
+  },
+  {
+    "id": 2,
+    "name": "Mouse inalámbrico",
+    "price": 150,
+    "stock": 40
+  },
+  {
+    "id": 3,
+    "name": "Monitor 24 pulgadas",
+    "price": 1250,
+    "stock": 15
+  },
+  {
+    "id": 4,
+    "name": "Auriculares Bluetooth",
+    "price": 280,
+    "stock": 20
+  },
+  {
+    "id": 5,
+    "name": "Cámara web Full HD",
+    "price": 220,
+    "stock": 12
+  },
+  {
+    "id": 6,
+    "name": "Memoria USB 64 GB",
+    "price": 75,
+    "stock": 50
+  },
+  {
+    "id": 7,
+    "name": "Disco SSD 1 TB",
+    "price": 650,
+    "stock": 18
+  },
+  {
+    "id": 8,
+    "name": "Memoria RAM 16 GB",
+    "price": 420,
+    "stock": 24
+  },
+  {
+    "id": 9,
+    "name": "Adaptador USB-C",
+    "price": 95,
+    "stock": 30
+  },
+  {
+    "id": 10,
+    "name": "Laptop",
+    "price": 5500,
+    "stock": 8
+  },
+  {
+    "id": 11,
+    "name": "Mousepad",
+    "price": 60,
+    "stock": 3
+  },
+  {
+    "id": 12,
+    "name": "Impresora",
+    "price": 1800,
+    "stock": 0
+  }
+]

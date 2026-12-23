@@ -5,5 +5,6 @@ namespace OnlineStore.Api.Notifications;
 /// <summary>Contrato Observer para recibir una orden registrada.</summary>
 public interface IOrderObserver
 {
-    void Update(Order order);
+    /// <returns>El aviso opcional para el comprador de esta orden.</returns>
+    string? Update(Order order);
 }

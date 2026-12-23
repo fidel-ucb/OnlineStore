@@ -11,13 +11,15 @@ public sealed class OrderPublisher
 
     public void Unsubscribe(IOrderObserver observer) => _observers.Remove(observer);
 
-    public void Notify(Order order)
+    public string? Notify(Order order)
     {
+        string? message = null;
         foreach (var observer in _observers.ToArray())
         {
             try
             {
-                observer.Update(order);
+                var result = observer.Update(order);
+                message ??= result;
             }
             catch (Exception)
             {
@@ -25,5 +27,7 @@ public sealed class OrderPublisher
                 Console.Error.WriteLine($"Falló la notificación de {observer.GetType().Name} para el pedido {order.Id}.");
             }
         }
+
+        return message;
     }
 }

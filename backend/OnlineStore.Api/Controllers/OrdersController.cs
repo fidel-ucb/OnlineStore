@@ -24,8 +24,8 @@ public sealed class OrdersController(OrderFacade facade, ISalesRegister register
             quantities[item.ProductId] = checked(quantities.GetValueOrDefault(item.ProductId) + item.Quantity);
         }
 
-        var order = facade.PlaceOrder(request.CustomerEmail, quantities);
-        return StatusCode(StatusCodes.Status201Created, OrderResponse(order, "Pedido realizado correctamente."));
+        var (order, message) = facade.PlaceOrder(request.CustomerEmail, quantities);
+        return StatusCode(StatusCodes.Status201Created, OrderResponse(order, message));
     }
 
     [HttpGet]

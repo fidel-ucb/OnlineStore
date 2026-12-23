@@ -10,6 +10,9 @@ public sealed class EmailAdapter : INotificationChannel
         _service = service;
     }
 
-    public void Send(string recipient, string message) =>
+    public string? Send(string recipient, string message)
+    {
         _service.SendEmail(recipient, "Confirmación de compra", message);
+        return null;
+    }
 }

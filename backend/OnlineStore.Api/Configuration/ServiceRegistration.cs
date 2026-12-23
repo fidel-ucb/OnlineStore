@@ -48,7 +48,7 @@ public static class ServiceRegistration
     {
         var publisher = app.Services.GetRequiredService<OrderPublisher>();
         publisher.Subscribe(new EmailNotificationCreator());
-        publisher.Subscribe(new ConsoleNotificationCreator());
+        publisher.Subscribe(new InAppNotificationCreator());
     }
 
     public static void SeedData(this WebApplication app) =>

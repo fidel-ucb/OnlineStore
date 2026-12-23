@@ -19,7 +19,7 @@ public sealed class OrderFacade
         _publisher = publisher;
     }
 
-    public Order PlaceOrder(string customerEmail, Dictionary<int, int> items)
+    public (Order Order, string? Message) PlaceOrder(string customerEmail, Dictionary<int, int> items)
     {
         ArgumentNullException.ThrowIfNull(items);
         Order order;
@@ -34,7 +34,6 @@ public sealed class OrderFacade
             _salesRegister.Register(order);
         }
 
-        _publisher.Notify(order);
-        return order;
+        return (order, _publisher.Notify(order));
     }
 }

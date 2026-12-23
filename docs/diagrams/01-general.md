@@ -1,6 +1,5 @@
 # OnlineStore — Modelo general de clases
 
-Esta vista selectiva reúne 16 tipos y 17 relaciones del backend. Los tres controladores permiten seguir las operaciones de catálogo, compra y reportes hasta sus principales colaboradores.
 
 ```mermaid
 ---

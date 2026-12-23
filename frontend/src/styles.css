@@ -14,7 +14,7 @@ h2 { font-size: 20px; letter-spacing: -.5px }
 h3 { font-size: 18px; letter-spacing: -.3px }
 .wrap { width: min(1140px, 90%); margin-inline: auto }
 header { background: #11294f; color: white }
-.top, .brand, nav, button, .stat, .heading, .toolbar, .search, footer, .total, .picker {
+.top, .brand, nav, button, .stat, .heading, .toolbar, .search, .receipt-email, .total, .picker {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -84,7 +84,6 @@ td[colspan] { background: #f9fbff }
 .empty { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 42px 20px 45px; font-size: 14px }
 .empty h3 { margin-top: 8px }
 .empty button { margin-top: 5px }
-footer { padding: 22px 0 36px; font-size: 13px; color: var(--muted) }
 svg { flex-shrink: 0 }
 dialog { width: min(440px, 95%); padding: 0; color: inherit; max-height: 94dvh; overflow: auto }
 dialog::backdrop { background: #0c214965 }
@@ -101,6 +100,7 @@ input, select { font-weight: 400 }
 [role=alert], [role=status] { padding: 14px 20px; overflow-wrap: anywhere }
 [role=alert] { color: #a52b37; background: #fff0f1 }
 .success { color: #09604b; background: #ddf7ef; margin-bottom: 18px; border-radius: 10px }
+.receipt-email { margin-bottom: 0; gap: 12px }
 @media (max-width: 930px) {
   .top { flex-direction: column; gap: 15px; padding: 16px 0 }
   .stat { padding: 16px; gap: 10px }
@@ -124,7 +124,6 @@ input, select { font-weight: 400 }
   .search input, .picker input { width: 100% }
   th, td { padding: 10px; min-width: auto; white-space: nowrap }
   .total button { width: 100% }
-  footer { align-items: start; padding-inline: 6px }
 }
 @media (max-width: 510px) {
   .inventory thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }

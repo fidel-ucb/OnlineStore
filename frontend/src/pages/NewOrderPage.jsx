@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { api } from '../services/api'
 import useResource from '../useResource'
 import LoadState from '../components/LoadState'
+import Icon from '../components/Icon'
 import OrderDetails from '../components/OrderDetails'
 import { dateTime, money } from '../format'
 
@@ -46,10 +47,13 @@ export default function NewOrderPage() {
 
   if (receipt) return <section className="card">
     <div className="pad stack">
-      <h1>{receipt.message}</h1>
-      <h2>Pedido #{receipt.id}</h2>
-      <p>{receipt.customerEmail} · {dateTime(receipt.date)}</p>
-      <p>El servidor simula la confirmación por correo. No se envían correos reales.</p>
+      <h1>Comprobante de compra</h1>
+      <h2>{receipt.message || `Pedido #${receipt.id}`}</h2>
+      <p>{dateTime(receipt.date)}</p>
+      <p className="success receipt-email" role="status">
+        <Icon name="mailCheck" size={22} />
+        <span>Dirección para la confirmación por correo: <strong>{receipt.customerEmail}</strong></span>
+      </p>
     </div>
     <OrderDetails order={receipt} />
     <div className="pad"><button className="primary" onClick={() => setReceipt(null)}>Nueva compra</button></div>

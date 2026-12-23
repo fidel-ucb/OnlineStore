@@ -3,69 +3,38 @@
 Construir un pedido paso a paso y reunir las cantidades de cada producto antes de crear las líneas.
 
 ```mermaid
+---
+config:
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
     direction TB
+
     class OrderFacade {
-        +PlaceOrder(string customerEmail, OrderQuantities items) Order
+        +PlaceOrder(string customerEmail, OrderQuantities items) OrderResult
     }
     class OrderBuilder {
-        -string _customerEmail
-        -readonly ProductMap _products
-        +OrderBuilder()
         +WithCustomer(string email) OrderBuilder
         +AddProduct(Product product, int quantity) OrderBuilder
         +Build(int id) Order
-        ~Build(int id, DateTime? date) Order
     }
-    class Order {
-        +int Id
-        +string CustomerEmail
-        +DateTime Date
-        +IReadOnlyList~OrderItem~ Items
-        ~Order(int id, string customerEmail, ProductEntries products, DateTime? date = null)
-        +GetTotal() decimal
-    }
-    class OrderItem {
-        +Product Product
-        +int Quantity
-        +decimal UnitPrice
-        +OrderItem(Product product, int quantity)
-        +GetSubtotal() decimal
-    }
-    class Product {
-        +int Id
-        +decimal Price
-        +Product(int id, string name, decimal price, int stock)
-        ~ValidateQuantity(int quantity) void$
-    }
+    class Order
 
-    Order "1" *-- "1..*" OrderItem : crea y contiene
-    OrderItem --> "1" Product : referencia
-    Order ..> Product : recibe al construir
     OrderFacade ..> OrderBuilder : crea
-    OrderFacade ..> Product : obtiene del inventario
-    OrderFacade ..> Order : procesa y devuelve
-    OrderBuilder --> "0..*" Product : conserva por ID
     OrderBuilder ..> Order : crea
 ```
 
-El prefijo `~` representa de forma aproximada la visibilidad `internal` de C#, cuyo alcance es el ensamblado.
-
-Alias de tipos usados en las firmas y los campos del diagrama
-
-- `ProductMap` equivale a `Dictionary<int, (Product Product, int Quantity)>`.
-- `ProductEntries` equivale a `IReadOnlyCollection<(Product Product, int Quantity)>`.
 - `OrderQuantities` equivale a `Dictionary<int, int>`.
+- `OrderResult` representa la tupla `(Order Order, string? Message)` de la fachada.
 
 ## Participantes
 
 | Rol | Tipo |
 | --- | --- |
 | Client | `OrderFacade` |
-| Builder concreto | `OrderBuilder` |
+| ConcreteBuilder | `OrderBuilder` |
 | Product del patrón | `Order` |
-| Parte del producto construido | `OrderItem` |
-| Producto del catálogo | `Product` |
 
 ## Relaciones y decisiones
 
@@ -73,4 +42,4 @@ Cada compra utiliza un `OrderBuilder` nuevo. `WithCustomer` y `AddProduct` devue
 
 `Build(int id)` delega en la sobrecarga interna que admite una fecha histórica. `Order` recibe los valores del diccionario, exige al menos un producto y crea sus propias líneas inmutables. Cada línea captura `Price` en `UnitPrice` y referencia un producto. Solo las líneas forman parte de la composición.
 
-La fachada ya dirige la única secuencia de construcción. Por KISS y YAGNI, añadir un Director o una interfaz IBuilder carecería de utilidad en esta variante fluida.
+La figura sigue a `OrderFacade` como cliente de la compra. `DataSeeder` es el segundo cliente y utiliza la sobrecarga interna para reconstruir pedidos históricos. Ambos controlan la secuencia de pasos. KISS y YAGNI justifican prescindir de un Director y de una interfaz Builder adicional. La [vista general](01-general.md) muestra la composición de la orden y su relación con el catálogo.

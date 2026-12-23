@@ -6,12 +6,12 @@ Proyecto académico de **Design Principles and Patterns** para gestionar pedidos
 
 - Registrar y consultar productos, revisar existencias y reponer unidades.
 - Procesar compras, descontar existencias y registrar las ventas.
-- Notificar al comprador mediante correo simulado y demostrar la notificación en consola.
+- Mostrar la confirmación InApp en el comprobante y simular el correo en la consola del servidor.
 - Consultar ingresos por producto o por día.
 
 ## Diseño del backend
 
-El [diagrama general de clases](docs/diagrams/01-general.md) reúne 25 tipos en siete espacios de nombres. Las seis vistas de patrones se complementan con la [inversión de dependencias (DIP)](docs/diagrams/08-dependency-inversion.md), que muestra cómo se conectan los consumidores con el inventario y el registro de ventas.
+El [diagrama general de clases](docs/diagrams/01-general.md) reúne 25 tipos en siete espacios de nombres. La [documentación académica](docs/documentacion-proyecto.md) explica los seis patrones y analiza la inversión de dependencias a partir del inventario y el registro de ventas.
 
 | Categoría | Patrón | Aplicación |
 | --- | --- | --- |
@@ -42,13 +42,15 @@ OnlineStore/
 │       ├── Data/           Almacenamiento en memoria, DataSeeder y dos JSON
 │       ├── Domain/         Product, Order y OrderItem
 │       ├── Middleware/     Manejo de excepciones
-│       ├── Notifications/  Observadores y canales simulados
+│       ├── Notifications/  Observadores, canal InApp y correo simulado
 │       ├── Orders/         OrderBuilder y OrderFacade
 │       ├── Reports/        Servicio y estrategias de reportes
 │       ├── OnlineStore.Api.csproj
 │       └── Program.cs
 ├── frontend/src/           Interfaz React y cliente HTTP
-├── docs/diagrams/          Modelo general, seis patrones y DIP en Mermaid
+├── docs/
+│   ├── diagrams/           Modelo general y seis patrones en Mermaid
+│   └── documentacion-proyecto.md
 └── README.md
 ```
 
@@ -60,7 +62,7 @@ OnlineStore/
 | `OrdersController` | Valida las cantidades antes de consolidar líneas repetidas, invoca `OrderFacade` y consulta el historial mediante `ISalesRegister`. |
 | `ReportsController` | Selecciona la estrategia por ruta y la entrega a `SalesReportService`. |
 
-El contenedor comparte una instancia de `InMemoryInventory` para `IInventory` y otra de `InMemorySalesRegister` para `ISalesRegister`. El inventario devuelve copias de los productos y valida todas las cantidades agrupadas por ID bajo el mismo bloqueo que aplica los descuentos. La fachada serializa las compras desde la construcción hasta el registro. El siguiente ID es el máximo registrado más uno. Solo después de liberar el bloqueo se notifica a los observadores.
+El contenedor comparte una instancia de `InMemoryInventory` para `IInventory` y otra de `InMemorySalesRegister` para `ISalesRegister`. El inventario devuelve copias de los productos y valida todas las cantidades agrupadas por ID bajo el mismo bloqueo que aplica los descuentos. La fachada serializa las compras desde la construcción hasta el registro. El siguiente ID es el máximo registrado más uno. Solo después de liberar el bloqueo se notifica a los observadores. El aviso InApp se devuelve únicamente en la respuesta de esa compra. Si falla un canal, el pedido sigue registrado y se muestra el comprobante.
 
 ## Datos de demostración
 
@@ -110,7 +112,7 @@ Los importes se presentan en bolivianos (Bs) sin conversión. El navegador no gu
 ### Demostración en el navegador
 
 1. Con el servidor recién iniciado, comprueba que haya 21 teclados mecánicos (ID 1) y 32 mouse inalámbricos (ID 2).
-2. En **Nueva compra**, añade dos teclados y tres mouse e introduce `cliente@example.com`. Confirma el pedido 16 de Bs 1.150 y revisa los dos avisos simulados en la consola del servidor.
+2. En **Nueva compra**, añade dos teclados y tres mouse e introduce `cliente@example.com`. Confirma el pedido 16 de Bs 1.150 y revisa el mensaje en el comprobante y el correo simulado en la consola del servidor.
 3. Comprueba que queden 19 teclados y 29 mouse. Abre el detalle en **Pedidos**. Ambos reportes deben sumar Bs 25.395.
 4. Intenta comprar un teclado y 30 mouse. El error de existencias debe dejar ambos saldos intactos.
 
@@ -124,7 +126,7 @@ Las solicitudes POST usan `Content-Type: application/json`. Las respuestas usan 
 | GET | `/api/products` | 200 · Lista el inventario. |
 | GET | `/api/products/{id}` | 200 · Consulta un producto y sus existencias. |
 | POST | `/api/products/{id}/restock` | 200 · Repone unidades con `{"quantity":5}` y devuelve el producto. |
-| POST | `/api/orders` | 201 · Confirma la compra con sus líneas, subtotales y total. |
+| POST | `/api/orders` | 201 · Devuelve el comprobante y, si se generó, el aviso InApp en `message`. |
 | GET | `/api/orders` | 200 · Lista las compras sin el mensaje de confirmación. |
 | GET | `/api/reports/by-product` | 200 · Agrupa ingresos por identificador y nombre. |
 | GET | `/api/reports/by-day` | 200 · Agrupa ingresos por fecha local del servidor (`yyyy-MM-dd`). |
@@ -158,4 +160,4 @@ Las propiedades automáticas evitan duplicar campos. `OrderBuilder` consolida la
 
 ## Estado
 
-El desarrollo funcional y las refactorizaciones han finalizado. Los ocho diagramas Mermaid reflejan la implementación actual. Queda pendiente el documento académico de la fase 4.
+El desarrollo funcional y las refactorizaciones han finalizado. El documento académico incluye los siete diagramas Mermaid y un ejemplo de compra con los datos iniciales.

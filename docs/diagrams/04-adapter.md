@@ -5,29 +5,25 @@ Permitir que el cliente envíe la confirmación mediante el contrato común de n
 ```mermaid
 classDiagram
     direction TB
+
     class NotificationCreator {
         <<abstract>>
-        #NotificationCreator()
-        +Update(Order order) void
-        #CreateChannel() INotificationChannel*
+        +Update(Order order) string?
     }
     class INotificationChannel {
         <<interface>>
-        +Send(string recipient, string message) void
+        +Send(string recipient, string message) string?
     }
     class EmailAdapter {
-        -readonly ExternalEmailService _service
-        +EmailAdapter(ExternalEmailService service)
-        +Send(string recipient, string message) void
+        +Send(string recipient, string message) string?
     }
     class ExternalEmailService {
-        +ExternalEmailService()
         +SendEmail(string to, string subject, string body) void
     }
 
-    NotificationCreator ..> INotificationChannel : invoca Send
+    NotificationCreator ..> INotificationChannel
     INotificationChannel <|.. EmailAdapter
-    EmailAdapter --> "1" ExternalEmailService : adapta
+    EmailAdapter --> "1" ExternalEmailService
 ```
 
 ## Participantes
@@ -43,4 +39,4 @@ classDiagram
 
 El cliente utiliza temporalmente el canal que devuelve el método protegido abstracto `CreateChannel()`. `EmailAdapter` realiza la interfaz y mantiene una referencia al servicio recibido en su constructor. La asociación indica navegación hacia un único servicio.
 
-`Send(recipient, message)` invoca `_service.SendEmail(recipient, "Confirmación de compra", message)`. El adaptador aporta el asunto y el servicio simula el envío en consola. Esta variante de objeto utiliza delegación sin heredar del proveedor.
+`Send(recipient, message)` invoca `_service.SendEmail(recipient, "Confirmación de compra", message)`. El adaptador aporta el asunto y el servicio simula el envío en consola. El adaptador devuelve `null` porque este canal no aporta texto al comprobante. La delegación evita heredar del proveedor.
